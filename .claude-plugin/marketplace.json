@@ -1,0 +1,15 @@
+{
+  "name": "num-integer-rattle",
+  "owner": {
+    "name": "jiayaoqijia",
+    "url": "https://github.com/jiayaoqijia"
+  },
+  "description": "Use num-integer-rattle, proved integer division, divisors and roots for Rattle: div_floor, mod_floor, div_ceil, gcd, lcm, multiples, sqrt, cbrt, nth_root and averages of the Rust crate num-integer, for every primitive integer type.",
+  "plugins": [
+    {
+      "name": "num-integer-rattle",
+      "source": "./",
+      "description": "Use num-integer-rattle, proved integer division, divisors and roots for Rattle: div_floor, mod_floor, div_ceil, gcd, lcm, multiples, sqrt, cbrt, nth_root and averages of the Rust crate num-integer, for every primitive integer type."
+    }
+  ]
+}

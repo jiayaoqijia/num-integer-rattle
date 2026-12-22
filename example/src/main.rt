@@ -1,0 +1,43 @@
+// Copyright 2026 The num-integer-rattle Authors
+// SPDX-License-Identifier: GPL-3.0-only
+
+//! Floor division, the greatest common divisor and roots, with contracts that a caller can use. `split` carries a proof
+//! that it rounds toward minus infinity, and `side` one that its square is at most the area, and the next square more.
+
+#![targets("x86_64-linux")]
+
+use num_integer::{Integer, Roots};
+
+ghost { from Rattle.num_integer.specs use div_floor, mod_floor, gcd_of };
+
+/// Splits `items` into rows of `width`, counting a part of a row below zero as a whole row.
+pub fn split(items: i64, width: i64) -> (i64, i64)
+    requires { pos 0 <ℤ width }
+    ensures { (result.0 ≡ div_floor items width) × (result.1 ≡ mod_floor items width) }
+{
+    items.div_mod_floor(&width)
+}
+
+/// The side of the largest square of at most `area` cells.
+pub fn side(area: u64) -> u64
+    ensures { (result * result ≤ area) × (area < (result + 1) * (result + 1)) }
+{
+    area.sqrt()
+}
+
+/// The greatest common divisor.
+pub fn common(a: u32, b: u32) -> u32
+    ensures { pos result ≡ gcd_of (pos a) (pos b) }
+{
+    a.gcd(&b)
+}
+
+#[unconfined]
+fn main() {
+    let (rows, rest) = split(-7, 3);
+    println!("-7 items in rows of 3: {} rows, {} over", rows, rest);
+    println!("side of the largest square in 1000 cells: {}", side(1000));
+    println!("gcd(84, 36) = {}, lcm(84, 36) = {}", common(84, 36), 84u32.lcm(&36));
+    println!("cube root of -1000: {}", (-1000i32).cbrt());
+    println!("fifth root of 2^64 - 1: {}", u64::MAX.nth_root(5));
+}
